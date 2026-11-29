@@ -12,7 +12,7 @@
  *  - dispositivoAPI: tablet de reações (IoT simulado)
  */
 
-const BASE_URL = 'https://oris-backend.onrender.com/api';
+const BASE_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:8080'}/api`;
 
 // Helper: faz a requisição e trata erros padronizados
 async function request(url, options = {}) {
