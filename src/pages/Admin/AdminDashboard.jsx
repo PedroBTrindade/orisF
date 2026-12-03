@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { adminAPI } from '../../services/api';
 import { EMOCOES, DIAS_SEMANA_COMPLETO, emocaoDaMedia } from '../../services/constantes';
+import Relatorios from './Relatorios';
 import './Admin.css';
 
 /**
@@ -12,7 +13,7 @@ import './Admin.css';
  *  - Dashboard:  estatísticas gerais, média emocional (com emoji) e tendência semanal
  *  - Usuários:   lista, busca, banir, readmitir, remover
  *  - Reações:    resumo do tablet (IoT simulado): média, positivas x negativas
- *  - Relatórios: cards de relatório e exportação
+ *  - Relatórios: emoções, usuários, tendências e exportação CSV/PDF (ver Relatorios.jsx)
  *  - Config:     modo manutenção, registros habilitados, logout
  */
 
@@ -480,25 +481,7 @@ export default function AdminDashboard() {
             )}
 
             {/* ── RELATÓRIOS ── */}
-            {abaAtiva === 'relatorios' && (
-              <div className="admin-relatorios">
-                {[
-                  { titulo: 'Relatório de Emoções', desc: 'Análise detalhada de emoções por período', periodo: 'Últimas 7 dias' },
-                  { titulo: 'Relatório de Usuários', desc: 'Atividade e engajamento dos usuários', periodo: 'Últimos 30 dias' },
-                  { titulo: 'Tendências', desc: 'Análise de tendências emocionais', periodo: 'Últimos 90 dias' },
-                  { titulo: 'Exportar Dados', desc: 'Baixe dados em formato CSV ou PDF', periodo: 'Todos os períodos' },
-                ].map(rel => (
-                  <div key={rel.titulo} className="admin-relatorio-card">
-                    <div>
-                      <h3 className="admin-relatorio-titulo">{rel.titulo}</h3>
-                      <p className="admin-relatorio-desc">{rel.desc}</p>
-                      <p className="admin-relatorio-periodo">{rel.periodo}</p>
-                    </div>
-                    <button className="admin-relatorio-btn">Ver</button>
-                  </div>
-                ))}
-              </div>
-            )}
+            {abaAtiva === 'relatorios' && <Relatorios />}
 
             {/* ── CONFIG ── */}
             {abaAtiva === 'config' && (
