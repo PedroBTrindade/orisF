@@ -206,6 +206,13 @@ export const adminAPI = {
   getReacoes: (periodo = 'tudo') =>
     request(`/admin/reacoes?periodo=${periodo}`),
 
+  /** Relatórios agregados e anônimos. dias: 7 | 30 | 90 | 3650 (todos os períodos) */
+  getRelatorioEmocoes: (dias = 7) =>
+    request(`/admin/relatorios/emocoes?dias=${dias}`),
+
+  getRelatorioUsuarios: (dias = 30) =>
+    request(`/admin/relatorios/usuarios?dias=${dias}`),
+
   getTendenciaSemanal: () =>
     request('/admin/tendencia-semanal'),
 
